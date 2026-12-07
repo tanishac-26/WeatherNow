@@ -338,3 +338,28 @@ input:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+.temperature-display {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.unit-toggle {
+    background: rgba(100, 181, 246, 0.16);
+    color: #2874aa;
+    border: 1px solid rgba(135, 206, 250, 0.35);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.unit-toggle:hover {
+    background: rgba(100, 181, 246, 0.28);
+    border-color: rgba(135, 206, 250, 0.65);
+}

@@ -41,6 +41,7 @@
             <button type="submit">Search</button>
           </div>
         </form>
+        <p class="search-message" aria-live="polite"></p>
       </section>
 
       <!-- Current Weather Section -->
@@ -51,7 +52,11 @@
           <div class="weather-info">
             <h3 class="city-name">Mumbai, India</h3>
             <p class="weather-condition">Sunny</p>
-            <p class="current-temp">29°C</p>
+            <div class="temperature-display">
+              <p class="current-temp">29°C</p>
+
+              <button type="button" class="unit-toggle">Switch to °F</button>
+            </div>
           </div>
 
           <div class="weather-icon">☀️</div>
@@ -65,58 +70,9 @@
 
       <!-- 7-Day Forecast Section -->
       <section class="forecast-section">
-        <h2><br>7-Day Weather Forecast</h2>
+        <h2><br />7-Day Weather Forecast</h2>
 
-        <div class="forecast-container">
-          <div class="forecast-card">
-            <h3>Monday</h3>
-            <p class="forecast-icon">☀️</p>
-            <p>Max: 30°C</p>
-            <p>Min: 24°C</p>
-          </div>
-
-          <div class="forecast-card">
-            <h3>Tuesday</h3>
-            <p class="forecast-icon">🌤️</p>
-            <p>Max: 29°C</p>
-            <p>Min: 23°C</p>
-          </div>
-
-          <div class="forecast-card">
-            <h3>Wednesday</h3>
-            <p class="forecast-icon">☁️</p>
-            <p>Max: 27°C</p>
-            <p>Min: 22°C</p>
-          </div>
-
-          <div class="forecast-card">
-            <h3>Thursday</h3>
-            <p class="forecast-icon">🌧️</p>
-            <p>Max: 26°C</p>
-            <p>Min: 21°C</p>
-          </div>
-
-          <div class="forecast-card">
-            <h3>Friday</h3>
-            <p class="forecast-icon">☀️</p>
-            <p>Max: 31°C</p>
-            <p>Min: 25°C</p>
-          </div>
-
-          <div class="forecast-card">
-            <h3>Saturday</h3>
-            <p class="forecast-icon">⛅</p>
-            <p>Max: 29°C</p>
-            <p>Min: 23°C</p>
-          </div>
-
-          <div class="forecast-card">
-            <h3>Sunday</h3>
-            <p class="forecast-icon">🌤️</p>
-            <p>Max: 30°C</p>
-            <p>Min: 24°C</p>
-          </div>
-        </div>
+        <div class="forecast-container"></div>
       </section>
     </main>
 
