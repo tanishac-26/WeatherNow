@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="WeatherNow - Your city weather dashboard"
+    />
+    <title>WeatherNow | City Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <h1>🌤️ WeatherNow</h1>
+      <p>Your daily weather companion</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- City Search Section -->
+      <section class="search-section">
+        <h2>Check Your City's Weather</h2>
+        <p class="section-description">
+          Discover the weather conditions around your world.
+        </p>
+
+        <form class="search-form">
+          <label for="city-input">Enter City Name</label>
+
+          <div class="search-controls">
+            <input
+              type="text"
+              id="city-input"
+              name="city"
+              placeholder="e.g. Mumbai, London, Tokyo"
+            />
+
+            <button type="submit">Search</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Current Weather Section -->
+      <section class="current-weather">
+        <h2>Current Weather</h2>
+
+        <div class="weather-card">
+          <div class="weather-info">
+            <h3 class="city-name">Mumbai, India</h3>
+            <p class="weather-condition">Sunny</p>
+            <p class="current-temp">29°C</p>
+          </div>
+
+          <div class="weather-icon">☀️</div>
+
+          <div class="weather-details">
+            <p>💨 Wind Speed: <span>12 km/h</span></p>
+            <p>💧 Humidity: <span>65%</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7-Day Forecast Section -->
+      <section class="forecast-section">
+        <h2>7-Day Weather Forecast</h2>
+
+        <div class="forecast-container">
+          <div class="forecast-card">
+            <h3>Monday</h3>
+            <p class="forecast-icon">☀️</p>
+            <p>Max: 30°C</p>
+            <p>Min: 24°C</p>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Tuesday</h3>
+            <p class="forecast-icon">🌤️</p>
+            <p>Max: 29°C</p>
+            <p>Min: 23°C</p>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Wednesday</h3>
+            <p class="forecast-icon">☁️</p>
+            <p>Max: 27°C</p>
+            <p>Min: 22°C</p>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Thursday</h3>
+            <p class="forecast-icon">🌧️</p>
+            <p>Max: 26°C</p>
+            <p>Min: 21°C</p>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Friday</h3>
+            <p class="forecast-icon">☀️</p>
+            <p>Max: 31°C</p>
+            <p>Min: 25°C</p>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Saturday</h3>
+            <p class="forecast-icon">⛅</p>
+            <p>Max: 29°C</p>
+            <p>Min: 23°C</p>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Sunday</h3>
+            <p class="forecast-icon">🌤️</p>
+            <p>Max: 30°C</p>
+            <p>Min: 24°C</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>WeatherNow © 2026 | Weather at a glance.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
