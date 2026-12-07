@@ -38,4 +38,10 @@ WeatherNow/
 
 ---
 
+## Current Project Status
+
+Week 1 focuses on the static dashboard structure and visual design.
+Weather information currently uses sample data. Search functionality
+and live weather updates are planned for later development stages.
+
 Developed as part of the SkillMe Web Development Internship.
