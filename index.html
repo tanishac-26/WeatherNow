@@ -19,6 +19,8 @@
       <p>Your daily weather companion</p>
     </header>
 
+    <body class="weather-loading"></body>
+
     <main class="dashboard">
       <!-- City Search Section -->
       <section class="search-section">
@@ -41,6 +43,7 @@
             <button type="submit">Search</button>
           </div>
         </form>
+
         <p class="search-message" aria-live="polite"></p>
       </section>
 
@@ -50,11 +53,23 @@
 
         <div class="weather-card">
           <div class="weather-info">
-            <h3 class="city-name">Mumbai, India</h3>
+            <div class="city-heading">
+              <h3 class="city-name">Mumbai, India</h3>
+
+              <div class="save-city-wrapper">
+                <button type="button" class="save-city-btn">+ Save city</button>
+                <p
+                  class="save-city-message"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
             <p class="weather-condition">Sunny</p>
+
             <div class="temperature-display">
               <p class="current-temp">29°C</p>
-
               <button type="button" class="unit-toggle">Switch to °F</button>
             </div>
           </div>
@@ -68,10 +83,24 @@
         </div>
       </section>
 
+      <!-- Recently Saved Cities -->
+      <section class="saved-cities-section">
+        <button
+          type="button"
+          class="saved-cities-toggle"
+          aria-expanded="false"
+          aria-controls="saved-cities-list"
+        >
+          <span>📍 Recently Saved Cities</span>
+          <span class="dropdown-arrow" aria-hidden="true">⌄</span>
+        </button>
+
+        <div class="saved-cities-container" id="saved-cities-list" hidden></div>
+      </section>
+
       <!-- 7-Day Forecast Section -->
       <section class="forecast-section">
         <h2><br />7-Day Weather Forecast</h2>
-
         <div class="forecast-container"></div>
       </section>
     </main>

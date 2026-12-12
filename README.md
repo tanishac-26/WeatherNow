@@ -1,4 +1,3 @@
-
 # WeatherNow 🌤️
 
 WeatherNow is a visually engaging city weather dashboard built using HTML, CSS and JavaScript.
@@ -40,6 +39,19 @@ The project provides a clean overview of real-time weather conditions for a sele
 - Network error handling with user-friendly messages
 - Celsius/Fahrenheit conversion maintained with live weather data
 
+## Week 4 Features — Saved Cities, Responsive Design & Deployment
+
+- Save favourite cities with their geographical coordinates
+- Persist saved cities using browser localStorage
+- Load saved city weather with a single click
+- Remove cities from the saved cities list
+- Prevent duplicate cities from being saved
+- Remember the last searched city across page reloads
+- Persist the selected Celsius/Fahrenheit preference
+- Recently Saved Cities dropdown
+- Responsive dashboard layout for mobile and desktop screens
+- Keyboard accessibility with visible focus styles
+
 ## Technologies Used
 
 - HTML5
@@ -47,6 +59,8 @@ The project provides a clean overview of real-time weather conditions for a sele
 - JavaScript (Vanilla JavaScript)
 - Open-Meteo Geocoding API
 - Open-Meteo Forecast API
+- Browser localStorage
+- Git and GitHub
 
 ## Project Structure
 
@@ -56,7 +70,9 @@ WeatherNow/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+└── screenshots/
+    └── weathernow-dashboard.png
 ```
 
 ## How to Run
@@ -68,6 +84,22 @@ WeatherNow/
 
 No API key is required.
 
+## Screenshots
+
+### Current Weather Dashboard
+![WeatherNow Current Weather](screenshots/current-weather.png)
+
+### Seven-Day Forecast & Saved Cities
+![WeatherNow Forecast and Saved Cities](screenshots/forecast-saved-cities.png)
+
+## Live Demo
+
+**Live Website:** To be added after deployment.
+
+## GitHub Repository
+
+[WeatherNow — GitHub Repository](https://github.com/tanishac-26/WeatherNow)
+
 ## Current Project Status
 
 **Week 1:** Completed the static weather dashboard structure and visual design using HTML and CSS.
@@ -75,5 +107,7 @@ No API key is required.
 **Week 2:** Added JavaScript functionality for dynamic weather rendering, forecast generation, condition-based icons, temperature unit conversion and city search handling.
 
 **Week 3:** Integrated the Open-Meteo APIs to retrieve live weather data and seven-day forecasts. Added asynchronous data handling, loading states, invalid-city validation and network error handling while maintaining the existing dashboard functionality.
+
+**Week 4:** Implemented favourite city management, localStorage persistence, last searched city restoration, temperature preference persistence, responsive design and keyboard accessibility. Deployment and final submission are in progress.
 
 Developed as part of the SkillMe Web Development Internship.

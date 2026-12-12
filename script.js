@@ -1,4 +1,4 @@
-let unit = "C";
+let unit = localStorage.getItem("weatherUnit") || "C";
 
 const sampleWeather = {
   current: {
@@ -65,6 +65,9 @@ const sampleWeather = {
 };
 
 let currentWeather = sampleWeather;
+let currentPlace = null;
+let lastSearchedCity = JSON.parse(localStorage.getItem("lastSearchedCity"));
+let savedCities = JSON.parse(localStorage.getItem("savedCities")) || [];
 
 async function getCoordinates(city) {
   const response = await fetch(
@@ -91,11 +94,19 @@ async function getWeather(lat, lon) {
 }
 
 const unitToggle = document.querySelector(".unit-toggle");
+const saveCityButton = document.querySelector(".save-city-btn");
+const saveCityMessage = document.querySelector(".save-city-message");
+const savedCitiesToggle = document.querySelector(".saved-cities-toggle");
+
+const savedCitiesContainer = document.querySelector(".saved-cities-container");
 const searchForm = document.querySelector(".search-form");
 const searchButton = searchForm.querySelector('button[type="submit"]');
 
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  saveCityMessage.textContent = "";
+  saveCityMessage.className = "save-city-message";
 
   const cityInput = document.querySelector("#city-input");
   const cityName = cityInput.value.trim();
@@ -118,11 +129,18 @@ searchForm.addEventListener("submit", async (event) => {
     }
 
     const place = locationData.results[0];
+    currentPlace = {
+      name: place.name,
+      country: place.country,
+      latitude: place.latitude,
+      longitude: place.longitude,
+    };
 
     const weatherData = await getWeather(place.latitude, place.longitude);
 
     const formattedData = formatWeatherData(place, weatherData);
     currentWeather = formattedData;
+    localStorage.setItem("lastSearchedCity", JSON.stringify(currentPlace));
 
     renderCurrent(formattedData.current);
     renderForecast(formattedData.daily);
@@ -139,6 +157,7 @@ searchForm.addEventListener("submit", async (event) => {
 
 unitToggle.addEventListener("click", () => {
   unit = unit === "C" ? "F" : "C";
+  localStorage.setItem("weatherUnit", unit);
 
   unitToggle.textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
 
@@ -175,7 +194,10 @@ function renderCurrent(data) {
 }
 
 // Display current weather using the sample data
-renderCurrent(sampleWeather.current);
+// Display sample weather only when no previous city exists
+if (!lastSearchedCity) {
+  renderCurrent(sampleWeather.current);
+}
 
 function getWeatherEmoji(weatherCode) {
   if (weatherCode === 0 || weatherCode === 1) {
@@ -281,5 +303,149 @@ function renderForecast(days) {
     .join("");
 }
 
-// Display the seven-day forecast
-renderForecast(sampleWeather.daily);
+// Display sample forecast only when no previous city exists
+if (!lastSearchedCity) {
+  renderForecast(sampleWeather.daily);
+}
+
+saveCityButton.addEventListener("click", () => {
+  saveCityMessage.textContent = "";
+  saveCityMessage.className = "save-city-message";
+
+  if (!currentPlace) {
+    saveCityMessage.textContent = "Search for a city first!";
+    saveCityMessage.classList.add("error");
+    return;
+  }
+
+  const alreadySaved = savedCities.some(
+    (city) =>
+      city.name.toLowerCase() === currentPlace.name.toLowerCase() &&
+      city.country.toLowerCase() === currentPlace.country.toLowerCase(),
+  );
+
+  if (alreadySaved) {
+    saveCityMessage.textContent = "City already saved!";
+    saveCityMessage.classList.add("error");
+    return;
+  }
+
+  savedCities.push(currentPlace);
+
+  localStorage.setItem("savedCities", JSON.stringify(savedCities));
+  renderSavedCities();
+
+  saveCityMessage.textContent = "City saved successfully!";
+  saveCityMessage.classList.add("success");
+});
+
+function renderSavedCities() {
+  const savedCitiesContainer = document.querySelector(
+    ".saved-cities-container",
+  );
+
+  savedCitiesContainer.innerHTML = savedCities
+    .map(
+      (city, index) => `
+        <div class="saved-city-item">
+          <button
+            type="button"
+            class="saved-city-chip"
+            data-index="${index}"
+          >
+            ${city.name}, ${city.country}
+          </button>
+
+          <button
+            type="button"
+            class="remove-city-btn"
+            data-index="${index}"
+            aria-label="Remove ${city.name}"
+          >
+            ×
+          </button>
+        </div>
+      `,
+    )
+    .join("");
+
+  savedCitiesContainer.querySelectorAll(".saved-city-chip").forEach((chip) => {
+    chip.addEventListener("click", async () => {
+      const city = savedCities[Number(chip.dataset.index)];
+
+      try {
+        const weatherData = await getWeather(city.latitude, city.longitude);
+
+        const formattedData = formatWeatherData(
+          { name: city.name, country: city.country },
+          weatherData,
+        );
+
+        currentPlace = city;
+        currentWeather = formattedData;
+
+        renderCurrent(formattedData.current);
+        renderForecast(formattedData.daily);
+      } catch (error) {
+        console.error("Saved city weather error:", error);
+      }
+    });
+  });
+
+  savedCitiesContainer
+    .querySelectorAll(".remove-city-btn")
+    .forEach((removeButton) => {
+      removeButton.addEventListener("click", () => {
+        const index = Number(removeButton.dataset.index);
+
+        savedCities.splice(index, 1);
+
+        localStorage.setItem("savedCities", JSON.stringify(savedCities));
+
+        renderSavedCities();
+      });
+    });
+}
+
+renderSavedCities();
+
+async function loadLastSearchedCity() {
+  if (!lastSearchedCity) {
+    return;
+  }
+
+  try {
+    const weatherData = await getWeather(
+      lastSearchedCity.latitude,
+      lastSearchedCity.longitude,
+    );
+
+    const formattedData = formatWeatherData(
+      {
+        name: lastSearchedCity.name,
+        country: lastSearchedCity.country,
+      },
+      weatherData,
+    );
+
+    currentPlace = lastSearchedCity;
+    currentWeather = formattedData;
+
+    renderCurrent(formattedData.current);
+    renderForecast(formattedData.daily);
+  } catch (error) {
+    console.error("Could not restore last searched city:", error);
+  }
+}
+loadLastSearchedCity().finally(() => {
+  document.body.classList.remove("weather-loading");
+});
+
+savedCitiesToggle.addEventListener("click", () => {
+  const isExpanded = savedCitiesToggle.getAttribute("aria-expanded") === "true";
+
+  const shouldExpand = !isExpanded;
+
+  savedCitiesToggle.setAttribute("aria-expanded", String(shouldExpand));
+  savedCitiesContainer.hidden = !shouldExpand;
+});
